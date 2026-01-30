@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือการเข้าใช้งาน Canvas - Adaptability & Learning Agility</title>
+    <meta name="description" content="คู่มือการเข้าใช้งาน Canvas สำหรับคอร์ส Adaptability & Learning Agility ในระบบ SMART CITIZEN">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kodchasan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Kodchasan', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+        }
+
+        /* Pulse Glow Effect */
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        /* Gradient Animation */
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .gradient-animate {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+            background-size: 300% 300%;
+            animation: gradientMove 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Hover Lift Effect */
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Icon Bounce */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .icon-bounce:hover {
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        /* Click Animation */
+        @keyframes clickPulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(0.95);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .click-animate:active {
+            animation: clickPulse 0.3s ease;
+        }
+
+        /* Section Background */
+        .section-bg-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .section-bg-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .section-bg-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        /* Card Styles */
+        .card-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Intersection Observer for Fade In */
+        .observe-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .observe-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+    
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-lg border-b border-purple-500/30">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center icon-bounce">
+                    <span class="text-2xl">📚</span>
+                </div>
+                <h1 class="text-xl font-bold gradient-animate">คู่มือการเข้าใช้งาน Canvas</h1>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#section1" class="hover:text-blue-400 transition-colors click-animate" aria-label="ไปยังส่วนที่ 1">ส่วนที่ 1</a>
+                <a href="#section2" class="hover:text-blue-400 transition-colors click-animate" aria-label="ไปยังส่วนที่ 2">ส่วนที่ 2</a>
+                <a href="#section3" class="hover:text-blue-400 transition-colors click-animate" aria-label="ไปยังส่วนที่ 3">ส่วนที่ 3</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4">
+        <div class="container mx-auto text-center">
+            <div class="observe-fade">
+                <img src="images/001.webp" alt="ปกคู่มือการเข้าใช้งาน Canvas คอร์ส Adaptability & Learning Agility" class="mx-auto rounded-2xl shadow-2xl max-w-4xl w-full hover-lift">
+            </div>
+            <div class="mt-12 observe-fade">
+                <h2 class="text-5xl font-bold mb-6 pulse-glow inline-block px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl">
+                    คู่มือการเข้าใช้งาน Canvas
+                </h2>
+                <p class="text-xl text-gray-300 mt-4">คอร์ส Adaptability & Learning Agility</p>
+                <p class="text-lg text-gray-400 mt-2">By Movelab Team • Vulcan Coalition</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <section class="py-16 px-4 bg-slate-800/50">
+        <div class="container mx-auto max-w-4xl">
+            <div class="observe-fade">
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl p-8 shadow-2xl hover-lift border border-purple-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">📋</span>
+                        <h3 class="text-3xl font-bold gradient-animate">สารบัญ</h3>
+                    </div>
+                    <img src="images/002.webp" alt="สารบัญคู่มือ Canvas แสดงเนื้อหา 3 ส่วนหลัก" class="w-full rounded-xl mb-6 shadow-lg">
+                    <div class="space-y-4 text-lg">
+                        <div class="flex items-start space-x-3 p-4 bg-blue-900/30 rounded-xl hover:bg-blue-900/50 transition-colors click-animate">
+                            <span class="text-2xl icon-bounce">1️⃣</span>
+                            <div>
+                                <a href="#section1" class="font-semibold text-blue-300 hover:text-blue-200">สำหรับผู้ที่ยังไม่มี Account Canvas</a>
+                                <p class="text-gray-400 text-sm">(หน้า 3-12)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-4 bg-purple-900/30 rounded-xl hover:bg-purple-900/50 transition-colors click-animate">
+                            <span class="text-2xl icon-bounce">2️⃣</span>
+                            <div>
+                                <a href="#section2" class="font-semibold text-purple-300 hover:text-purple-200">สำหรับผู้ที่มี Account Canvas</a>
+                                <p class="text-gray-400 text-sm">(หน้า 13-19)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-4 bg-pink-900/30 rounded-xl hover:bg-pink-900/50 transition-colors click-animate">
+                            <span class="text-2xl icon-bounce">3️⃣</span>
+                            <div>
+                                <a href="#section3" class="font-semibold text-pink-300 hover:text-pink-200">วิธีแก้ปัญหา Login เข้าสู่ระบบไม่ได้</a>
+                                <p class="text-gray-400 text-sm">(หน้า 20-24)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: สำหรับผู้ที่ยังไม่มี Account Canvas -->
+    <section id="section1" class="py-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="observe-fade text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4 inline-block px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl pulse-glow">
+                    <span class="icon-bounce inline-block">👤</span> ส่วนที่ 1: สำหรับผู้ที่ยังไม่มี Account Canvas
+                </h2>
+            </div>
+
+            <!-- Page 3 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-blue-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🔐</span>
+                        <h3 class="text-3xl font-bold text-blue-300">ขั้นตอนการสมัครสมาชิก</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">เข้าไปที่เว็บไซต์ SMART CITIZEN และคลิกปุ่ม "สมัครสมาชิก" เพื่อเริ่มต้นกระบวนการสมัครสมาชิกใหม่</p>
+                    <img src="images/003.webp" alt="หน้า 3: ขั้นตอนการสมัครสมาชิก" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 4 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-indigo-900/50 to-indigo-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-indigo-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">📋</span>
+                        <h3 class="text-3xl font-bold text-indigo-300">กรอกข้อมูลส่วนตัว</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">กรอกข้อมูลส่วนตัวให้ครบถ้วน ได้แก่ ชื่อ-นามสกุล เลขบัตรประชาชน และเบอร์โทรศัพท์ที่ติดต่อได้</p>
+                    <img src="images/004.webp" alt="หน้า 4: กรอกข้อมูลส่วนตัว" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 5 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-blue-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🔑</span>
+                        <h3 class="text-3xl font-bold text-blue-300">ตั้งรหัสผ่าน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">ตั้งรหัสผ่านที่ปลอดภัย (ต้องมีตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก ตัวเลข และอักขระพิเศษ) และยืนยันรหัสผ่านอีกครั้ง</p>
+                    <img src="images/005.webp" alt="หน้า 5: ตั้งรหัสผ่าน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 6 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-indigo-900/50 to-indigo-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-indigo-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">✅</span>
+                        <h3 class="text-3xl font-bold text-indigo-300">ตรวจสอบข้อมูล</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">ตรวจสอบข้อมูลทั้งหมดให้ถูกต้องก่อนกดปุ่ม "ยืนยันการสมัคร" เพื่อส่งข้อมูลไปยังระบบ</p>
+                    <img src="images/006.webp" alt="หน้า 6: ตรวจสอบข้อมูล" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 7 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-blue-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">📧</span>
+                        <h3 class="text-3xl font-bold text-blue-300">ส่งอีเมลยืนยัน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">ระบบจะส่งอีเมลยืนยันไปยังอีเมลที่คุณลงทะเบียน โปรดตรวจสอบกล่องจดหมายของคุณ</p>
+                    <img src="images/007.webp" alt="หน้า 7: ส่งอีเมลยืนยัน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 8 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-indigo-900/50 to-indigo-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-indigo-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🔗</span>
+                        <h3 class="text-3xl font-bold text-indigo-300">เข้าไปที่อีเมล</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">เข้าไปที่กล่องจดหมายของคุณ หาอีเมลจาก Canvas แล้วคลิกลิงก์ยืนยันตัวตน</p>
+                    <img src="images/008.webp" alt="หน้า 8: เข้าไปที่อีเมล" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 9 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-blue-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🎉</span>
+                        <h3 class="text-3xl font-bold text-blue-300">ยืนยันสำเร็จ</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">หลังจากคลิกลิงก์ยืนยัน ระบบจะแสดงข้อความยืนยันตัวตนสำเร็จ</p>
+                    <img src="images/009.webp" alt="หน้า 9: ยืนยันสำเร็จ" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 10 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-indigo-900/50 to-indigo-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-indigo-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🏠</span>
+                        <h3 class="text-3xl font-bold text-indigo-300">กลับไปที่หน้าเว็บ</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">กลับไปที่หน้า SMART CITIZEN และเข้าสู่ระบบด้วยอีเมลและรหัสผ่านที่คุณสมัครไว้</p>
+                    <img src="images/010.webp" alt="หน้า 10: กลับไปที่หน้าเว็บ" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 11 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-blue-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🎓</span>
+                        <h3 class="text-3xl font-bold text-blue-300">เลือกคอร์สเรียน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">เลือกคอร์สเรียน "Adaptability & Learning Agility" จากรายการคอร์สที่มีให้เลือก</p>
+                    <img src="images/011.webp" alt="หน้า 11: เลือกคอร์สเรียน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 12 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-indigo-900/50 to-indigo-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-indigo-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">📚</span>
+                        <h3 class="text-3xl font-bold text-indigo-300">ลงทะเบียนเรียน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">คลิกปุ่ม "ลงทะเบียนเรียน" เพื่อเข้าร่วมคอร์สเรียน Adaptability & Learning Agility</p>
+                    <img src="images/012.webp" alt="หน้า 12: ลงทะเบียนเรียน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: สำหรับผู้ที่มี Account Canvas -->
+    <section id="section2" class="py-20 px-4 bg-slate-800/30">
+        <div class="container mx-auto max-w-6xl">
+            <div class="observe-fade text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4 inline-block px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl pulse-glow">
+                    <span class="icon-bounce inline-block">🔓</span> ส่วนที่ 2: สำหรับผู้ที่มี Account Canvas
+                </h2>
+            </div>
+
+            <!-- Page 13 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-purple-900/50 to-purple-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-purple-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🔐</span>
+                        <h3 class="text-3xl font-bold text-purple-300">เข้าสู่ระบบ Canvas</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">เข้าไปที่เว็บไซต์ Canvas และกรอกอีเมลและรหัสผ่านของคุณเพื่อเข้าสู่ระบบ</p>
+                    <img src="images/013.webp" alt="หน้า 13: เข้าสู่ระบบ Canvas" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 14 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-pink-900/50 to-pink-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-pink-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">📊</span>
+                        <h3 class="text-3xl font-bold text-pink-300">แผงข้อมูล Dashboard</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">หลังจากเข้าสู่ระบบ คุณจะเห็นหน้า Dashboard ซึ่งแสดงข้อมูลคอร์สเรียนของคุณ</p>
+                    <img src="images/014.webp" alt="หน้า 14: แผงข้อมูล Dashboard" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 15 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-purple-900/50 to-purple-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-purple-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🔍</span>
+                        <h3 class="text-3xl font-bold text-purple-300">ค้นหาคอร์สเรียน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">ค้นหาคอร์ส "Adaptability & Learning Agility" โดยใช้ฟังก์ชันค้นหา หรือเลือกจากรายการคอร์สที่มีให้</p>
+                    <img src="images/015.webp" alt="หน้า 15: ค้นหาคอร์สเรียน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 16 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-pink-900/50 to-pink-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-pink-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🔗</span>
+                        <h3 class="text-3xl font-bold text-pink-300">ลิงก์ลงทะเบียน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">ลิงก์สำหรับลงทะเบียนเรียน: <a href="https://canvas.instructure.com/enroll/A4YHPM" target="_blank" class="text-blue-400 hover:text-blue-300 font-bold underline">https://canvas.instructure.com/enroll/A4YHPM</a></p>
+                    <img src="images/016.webp" alt="หน้า 16: ลิงก์ลงทะเบียน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 17 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-purple-900/50 to-purple-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-purple-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">▶️</span>
+                        <h3 class="text-3xl font-bold text-purple-300">ไปที่บทเรียน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">คลิกปุ่ม "ไปที่บทเรียน" เพื่อเข้าสู่หน้าแรกของคอร์สเรียน Adaptability & Learning Agility</p>
+                    <img src="images/017.webp" alt="หน้า 17: ไปที่บทเรียน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 18 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-pink-900/50 to-pink-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-pink-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">📖</span>
+                        <h3 class="text-3xl font-bold text-pink-300">หน้าแรกของบทเรียน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">คุณจะเห็นหน้าแรกของบทเรียนพร้อมกับหัวข้อต่างๆ ที่เตรียมไว้ให้สำหรับคอร์สนี้</p>
+                    <img src="images/018.webp" alt="หน้า 18: หน้าแรกของบทเรียน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 19 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-purple-900/50 to-purple-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-purple-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">✅</span>
+                        <h3 class="text-3xl font-bold text-purple-300">Check-in ก่อนเรียน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">เริ่มต้นด้วยการ Check-in ก่อนเข้าเรียน เพื่อให้ระบบทราบว่าคุณพร้อมเรียนแล้ว</p>
+                    <img src="images/019.webp" alt="หน้า 19: Check-in ก่อนเรียน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: วิธีแก้ปัญหา Login -->
+    <section id="section3" class="py-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="observe-fade text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4 inline-block px-8 py-4 bg-gradient-to-r from-pink-600 to-orange-600 rounded-2xl pulse-glow">
+                    <span class="icon-bounce inline-block">🆘</span> ส่วนที่ 3: วิธีแก้ปัญหา Login เข้าสู่ระบบไม่ได้
+                </h2>
+            </div>
+
+            <!-- Page 20 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-pink-900/50 to-pink-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-pink-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">⚠️</span>
+                        <h3 class="text-3xl font-bold text-pink-300">ข้อความแจ้งเตือน Login ไม่สำเร็จ</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">หากคุณลืมรหัสผ่านหรือ Login ไม่สำเร็จ ระบบจะแสดงข้อความแจ้งเตือน</p>
+                    <img src="images/020.webp" alt="หน้า 20: ข้อความแจ้งเตือน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 21 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-orange-900/50 to-orange-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-orange-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🔑</span>
+                        <h3 class="text-3xl font-bold text-orange-300">ลืมรหัสผ่าน</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">คลิกที่ลิงก์ "ลืมรหัสผ่านหรือไม่" (Forgot Password) เพื่อเริ่มกระบวนการรีเซ็ตรหัสผ่าน</p>
+                    <img src="images/021.webp" alt="หน้า 21: ลืมรหัสผ่าน" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 22 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-pink-900/50 to-pink-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-pink-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">📧</span>
+                        <h3 class="text-3xl font-bold text-pink-300">กรอกอีเมล</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">กรอกอีเมลที่ใช้สมัครสมาชิก แล้วคลิกปุ่ม "ถัดไป" เพื่อส่งลิงก์รีเซ็ตรหัสผ่านไปยังอีเมลของคุณ</p>
+                    <img src="images/022.webp" alt="หน้า 22: กรอกอีเมล" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 23 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-orange-900/50 to-orange-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-orange-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🔗</span>
+                        <h3 class="text-3xl font-bold text-orange-300">ตรวจสอบอีเมล</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">เข้าไปที่กล่องจดหมายของคุณ หาอีเมลจาก Canvas แล้วคลิกลิงก์ "Click here to set a new password"</p>
+                    <img src="images/023.webp" alt="หน้า 23: ตรวจสอบอีเมล" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+
+            <!-- Page 24 -->
+            <div class="observe-fade mb-12">
+                <div class="bg-gradient-to-br from-pink-900/50 to-pink-800/30 rounded-3xl p-8 shadow-2xl hover-lift border border-pink-500/30">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl icon-bounce">🔐</span>
+                        <h3 class="text-3xl font-bold text-pink-300">ตั้งรหัสผ่านใหม่</h3>
+                    </div>
+                    <p class="text-xl text-gray-300 mb-6">ตั้งรหัสผ่านใหม่ที่ปลอดภัย ยืนยันรหัสผ่านใหม่ แล้วคลิกปุ่ม "Update Password" เพื่อบันทึกการเปลี่ยนแปลง</p>
+                    <img src="images/024.webp" alt="หน้า 24: ตั้งรหัสผ่านใหม่" class="w-full rounded-xl shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-purple-500/30">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center space-x-6 mb-8">
+                <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover-lift click-animate">
+                    <span class="text-2xl">🌐</span>
+                </div>
+                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center hover-lift click-animate">
+                    <span class="text-2xl">📧</span>
+                </div>
+                <div class="w-12 h-12 bg-pink-600 rounded-full flex items-center justify-center hover-lift click-animate">
+                    <span class="text-2xl">📱</span>
+                </div>
+            </div>
+            <p class="text-gray-400 mb-2">© 2026 Movelab Team • Vulcan Coalition</p>
+            <p class="text-gray-500 text-sm">คู่มือนี้จัดทำขึ้นเพื่อการศึกษาและการใช้งานในระบบ SMART CITIZEN เท่านั้น</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full shadow-2xl flex items-center justify-center text-2xl hover-lift click-animate z-50 pulse-glow" aria-label="กลับไปด้านบน">
+        ↑
+    </button>
+
+    <script>
+        // Intersection Observer for Fade In
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.observe-fade').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Accessibility: Keyboard Navigation for Scroll to Top
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+        });
+    </script>
+</body>
+</html>
